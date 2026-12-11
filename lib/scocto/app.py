@@ -129,17 +129,17 @@ class App(seiscomp.client.Application):
 
         try:
             self.targetMessagingGroup = self.configGetString("scoctoloc.targetMessagingGroup")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.messagingGroups = self.configGetStrings("scoctoloc.messagingGroups")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.pickAuthors = self.configGetStrings("scoctoloc.pickAuthors")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         # Associator config
@@ -149,94 +149,94 @@ class App(seiscomp.client.Application):
             assert len(latlon) == 2
             self.config.center_lat, self.config.center_lon = \
                 tuple(map(float, latlon))
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.min_depth = self.configGetDouble("scoctoloc.minDepth")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.max_depth = self.configGetDouble("scoctoloc.maxDepth")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.max_distance = self.configGetDouble("scoctoloc.network.radius")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.velocity_model_csv_filename = self.configGetString("scoctoloc.octo.model.csv")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             # Constant-velocity, single layer
             self.config.pyocto.velocity_model_const = self.configGetString("scoctoloc.octo.model.const")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.tolerance = \
                 self.configGetDouble("scoctoloc.pyocto.tolerance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.association_cutoff_distance = \
                 self.configGetDouble("scoctoloc.pyocto.association_cutoff_distance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.location_cutoff_distance = \
                 self.configGetDouble("scoctoloc.pyocto.location_cutoff_distance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.pick_match_tolerance = \
                 self.configGetDouble("scoctoloc.pyocto.pick_match_tolerance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.n_picks = \
                 self.configGetInt("scoctoloc.pyocto.n_picks")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.n_p_picks = \
                 self.configGetInt("scoctoloc.pyocto.n_p_picks")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.n_s_picks = \
                 self.configGetInt("scoctoloc.pyocto.n_s_picks")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.n_p_and_s_picks = \
                 self.configGetInt("scoctoloc.pyocto.n_p_and_s_picks")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pick_delay = \
                 self.configGetDouble("scoctoloc.pickDelay")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         # Locator config
 
         try:
             self.config.locator_name = self.configGetString("scoctoloc.locator")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
 
@@ -268,70 +268,70 @@ class App(seiscomp.client.Application):
 
         try:
             self.config.locator_name = self.commandline().optionString("locator")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.inputXML = self.commandline().optionString("input-xml")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             self.inputXML = None
 
         try:
             self.inventoryXML = self.commandline().optionString("inventory-xml")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             self.inventoryXML = None
 
         try:
             self.outputXML = self.commandline().optionString("output-xml")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             self.outputXML = "-"
 
         try:
             self.config.pyocto.velocity_model_csv_filename = self.commandline().optionString("model-csv")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             # Constant-velocity, single layer
             self.config.pyocto.velocity_model_const = self.commandline().optionString("model-const")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.association_cutoff_distance = self.commandline().optionDouble("association-cutoff-distance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.location_cutoff_distance = self.commandline().optionDouble("location-cutoff-distance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.pyocto.pick_match_tolerance = self.commandline().optionDouble("pick-match-tolerance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             latlon = self.commandline().optionString("center-latlon")
             self.config.center_lat, self.config.center_lon = \
                 tuple(map(float, latlon.split(",")))
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.min_depth = self.commandline().optionDouble("min-depth")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.max_depth = self.commandline().optionDouble("max-depth")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.config.max_distance = self.commandline().optionDouble("max-distance")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         if self.commandline().hasOption("use-pick-time"):
@@ -339,12 +339,12 @@ class App(seiscomp.client.Application):
 
         try:
             self.config.pick_delay = self.commandline().optionDouble("pick-delay")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.pickAuthors = self.commandline().optionString("pick-authors").replace(",", " ").split()
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
@@ -353,12 +353,12 @@ class App(seiscomp.client.Application):
 
             self.startTime = scocto.util.parseTime(startTime)
             self.endTime   = scocto.util.parseTime(endTime)
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         try:
             self.batchLength = self.commandline().optionDouble("batch-length")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         if self.commandline().hasOption("pyocto-locations"):
@@ -372,7 +372,7 @@ class App(seiscomp.client.Application):
 
         try:
             self.config.debug_data_dir = self.commandline().optionString("debug-data-dir")
-        except RuntimeError:
+        except (RuntimeError, ValueError):
             pass
 
         self.setupMessagingAndDatabase()
