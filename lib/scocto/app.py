@@ -528,7 +528,7 @@ class App(seiscomp.client.Application):
                 loc.setFixedDepth(fixedDepth)
                 seiscomp.logging.info("Using fixed depth of %g km" % fixedDepth)
 
-            now = seiscomp.core.Time.GMT()
+            now = scocto.util.now()
 
             try:
                 relocated = loc.relocate(origin)

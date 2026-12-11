@@ -49,7 +49,7 @@ setup(
 
     description="Real-time event association/location for SeisComP using PyOcto",
 
-    version="0.3.0",
+    version="0.3.1",
 
     url='https://github.com/jsaul/scoctoloc',
 

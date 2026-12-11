@@ -13,11 +13,16 @@
 # https://www.gnu.org/licenses/agpl-3.0.html.                             #
 ###########################################################################
 
+import seiscomp.core
 import seiscomp.datamodel
 import seiscomp.io
 import seiscomp.logging
 import math
 import numpy
+
+
+def now():
+    return seiscomp.core.Time.UTC()
 
 
 def time2str(time, digits=3):
@@ -47,7 +52,7 @@ def lon2str(lon):
 
 def parseTime(s):
     for fmtstr in "%FT%TZ", "%FT%T.%fZ", "%F %T", "%F %T.%f":
-        t = seiscomp.core.Time.GMT()
+        t = seiscomp.core.Time.UTC()
         if t.fromString(s, fmtstr):
             return t
     raise ValueError("could not parse time string '%s'" %s)
